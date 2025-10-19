@@ -1,4 +1,4 @@
-import {createPublicClient, defineChain, http, PublicClient} from 'viem';
+import {createPublicClient, http, PublicClient} from 'viem';
 import * as chains from 'viem/chains';
 
 /**
@@ -23,10 +23,7 @@ export function getPublicClientFromChainId(chainId: number): PublicClient | unde
   } : viemChain.rpcUrls
 
   return createPublicClient({
-    chain: defineChain({
-        ...viemChain,
-        rpcUrls,
-    }),
+    chain: { ...viemChain, rpcUrls },
     transport: http(),
   }) as PublicClient;
 }
