@@ -1,4 +1,4 @@
-import { createPublicClient, http, PublicClient } from 'viem';
+import {createPublicClient, defineChain, http, PublicClient} from 'viem';
 import * as chains from 'viem/chains';
 
 /**
@@ -16,8 +16,17 @@ export function getPublicClientFromChainId(chainId: number): PublicClient | unde
     return undefined;
   }
 
+  const rpcUrls = process.env.BASE_RPC_URL ? {
+      default: {
+          http: [ process.env.BASE_RPC_URL ]
+      }
+  } : viemChain.rpcUrls
+
   return createPublicClient({
-    chain: viemChain,
+    chain: defineChain({
+        ...viemChain,
+        rpcUrls,
+    }),
     transport: http(),
   }) as PublicClient;
 }
